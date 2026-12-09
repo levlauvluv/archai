@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="arch.ai — an interactive, coding-themed learning lab on AI hardware, memory, and how neural networks actually work.">
+<meta name="theme-color" content="#070b10">
+<title>arch.ai — The Architecture Behind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<!-- ============================================================
+     ACCESS GATE
+     ============================================================ -->
+<div class="gate" id="gate">
+  <div class="gate-grid" aria-hidden="true"></div>
+  <div class="gate-glow" aria-hidden="true"></div>
+
+  <div class="gate-window" id="gateWindow">
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="window-title">operator@archai: ~/secure</span>
+      <span class="window-badge">SSH</span>
+    </div>
+
+    <div class="gate-body">
+      <div class="gate-brand">
+        <div class="gate-logo">arch<span>.ai</span><span class="blink">_</span></div>
+        <p class="gate-tag">// the architecture behind intelligence</p>
+      </div>
+
+      <div class="gate-log" id="bootLog" aria-hidden="true">
+        <div class="gate-line"><span class="ok">[ ok ]</span> loading kernel <span class="dim">archai 1.0.4</span></div>
+        <div class="gate-line"><span class="ok">[ ok ]</span> mounting /modules <span class="dim">3 found</span></div>
+        <div class="gate-line"><span class="ok">[ ok ]</span> checking session <span class="dim">locked</span></div>
+        <div class="gate-line"><span class="warn">[ !! ]</span> operator authentication required</div>
+      </div>
+
+      <form class="gate-form" id="gateForm" method="post" novalidate>
+        <label class="gate-label" for="accessKey">operator access key</label>
+        <div class="gate-input">
+          <span class="gate-prompt" aria-hidden="true">guest@archai:~$</span>
+          <input id="accessKey" name="accessKey" type="password" inputmode="text" autocomplete="current-password" spellcheck="false" placeholder="enter key" aria-describedby="gateError gateHint">
+          <button class="key-toggle" id="toggleKey" type="button" aria-label="Show access key" title="Show / hide key">show</button>
+        </div>
+        <button class="btn btn-primary gate-submit" type="submit">authenticate <span aria-hidden="true">↵</span></button>
+        <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
+        <p class="gate-hint" id="gateHint">// authorized learners only · ask the host for the key</p>
+      </form>
+
+      <div class="gate-success" id="gateSuccess" hidden>
+        <span class="ok">[ ok ]</span> ACCESS GRANTED
+        <div class="gate-progress"><i></i></div>
+      </div>
+    </div>
+
+    <div class="gate-foot">
+      <span><i class="dot-live"></i> secure shell</span>
+      <span>client-side gate · v1.0.4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP
+     ============================================================ -->
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <a class="brand" href="#/home" data-nav="home" aria-label="arch.ai home">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-text">arch<span class="accent">.ai</span></span>
+      <span class="branch" aria-hidden="true">main</span>
+    </a>
+
+    <nav class="topnav" aria-label="Main modules">
+      <a href="#/home" data-nav="home">~/home</a>
+      <a href="#/mod4" data-nav="mod4"><span class="nav-num">04</span> memory</a>
+      <a href="#/mod5" data-nav="mod5"><span class="nav-num">05</span> hardware</a>
+      <a href="#/mod6" data-nav="mod6"><span class="nav-num">06</span> how-it-works</a>
+      <a href="#/exam" data-nav="exam"><span class="nav-num">⚑</span> exam <span class="nav-lock" data-exam-lock aria-hidden="true">🔒</span></a>
+      <a href="#/about" data-nav="about">README</a>
+    </nav>
+
+    <div class="top-actions">
+      <span class="xp-pill" title="Experience points"><span class="xp-label">XP</span><span id="xpValue">0</span></span>
+      <button class="icon-btn" id="paletteBtn" type="button" aria-label="Open command palette" title="Command palette (Ctrl+K)">⌘K</button>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle sound effects" title="Toggle sound">SND:0</button>
+      <button class="icon-btn lock-btn" id="lockBtn" type="button" aria-label="Lock session" title="Lock session">LOCK</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Explorer">
+      <div class="side-section">
+        <div class="side-title">EXPLORER</div>
+        <div class="tree-root"><span aria-hidden="true">▾</span> ARCH-AI</div>
+        <nav class="file-tree" aria-label="Files">
+          <a class="file" href="#/home" data-nav="home"><span class="ext md">md</span><span class="file-name">home.md</span></a>
+          <a class="file" href="#/mod4" data-nav="mod4"><span class="ext md">md</span><span class="file-name">mod4_memory.md</span><span class="file-check" data-check-for="m4" hidden>✓</span></a>
+          <a class="file" href="#/mod5" data-nav="mod5"><span class="ext md">md</span><span class="file-name">mod5_hardware.md</span><span class="file-check" data-check-for="m5" hidden>✓</span></a>
+          <a class="file" href="#/mod6" data-nav="mod6"><span class="ext md">md</span><span class="file-name">mod6_howitworks.md</span><span class="file-check" data-check-for="m6" hidden>✓</span></a>
+          <a class="file" href="#/exam" data-nav="exam"><span class="ext exe">exe</span><span class="file-name">final_exam.exe</span><span class="file-lock" data-exam-lock>🔒</span><span class="file-check" data-check-for="final" hidden>✓</span></a>
+          <a class="file" href="#/about" data-nav="about"><span class="ext md">md</span><span class="file-name">README.md</span></a>
+        </nav>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">PROGRESS</div>
+        <div class="progress-wrap">
+          <svg class="ring" viewBox="0 0 80 80" role="img" aria-label="Course progress">
+            <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+            <circle class="ring-fg" id="progressRing" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <div class="ring-label"><strong id="progressPct">0%</strong><span>complete</span></div>
+        </div>
+        <p class="progress-note"><span id="progressDetail">0 / 4 checkpoints</span></p>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">ACHIEVEMENTS</div>
+        <div class="badges" id="badges"></div>
+      </div>
+
+      <div class="side-foot">
+        <span class="dot-live"></span> local progress · no trackers
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <div class="editor-bar">
+        <div class="editor-tab"><span class="tab-dot" aria-hidden="true"></span><span id="activeFile">home.md</span><span class="tab-x" aria-hidden="true">×</span></div>
+        <div class="editor-meta"><span>preview</span><span class="meta-sep">·</span><span>UTF-8</span><span class="meta-sep">·</span><span>Ln 1, Col 1</span></div>
+      </div>
+
+      <!-- ==== APP VIEWS ==== -->
+<!-- ================= HOME ================= -->
+      <section class="view" id="view-home" data-view="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot-live"></span> INTERACTIVE SYLLABUS <span class="eyebrow-sep">/</span> 3 MODULES</div>
+            <h1>AI runs on <span class="grad-text">silicon</span>.<br><span class="type-line">Learn the stack<span class="type-cursor">_</span></span></h1>
+            <p class="hero-lede">Most AI lessons stop at the math. This one opens up the machine: the memory that feeds it, the chips that do the work, and the steps that turn your words into an answer. No experience needed — just curiosity.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/mod4">run ./start.sh <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#/mod5">jump to hardware</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong>03</strong><span>modules</span></div>
+              <div><strong>08</strong><span>labs</span></div>
+              <div><strong>01</strong><span>final exam</span></div>
+              <div><strong>0</strong><span>GPUs required</span></div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-title">stack.js — arch.ai</span>
+              <span class="window-badge">JS</span>
+            </div>
+            <pre class="hero-code" aria-label="Code example"><code><span class="tok-c">// the stack behind intelligence</span>
+<span class="tok-k">const</span> ai = {
+  memory:    <span class="tok-s">"move the bytes"</span>,
+  silicon:   <span class="tok-s">"multiply the matrices"</span>,
+  algorithm: <span class="tok-s">"learn the patterns"</span>
+};
+
+<span class="tok-k">while</span> (curious) {
+  <span class="tok-f">learn</span>(ai);
+  <span class="tok-f">build</span>(understanding);
+}
+
+<span class="tok-c">// → 3 modules · 8 labs · 1 final</span></code></pre>
+            <div class="hero-codefoot">
+              <span><i class="dot-live"></i> main*</span>
+              <span>0 errors</span>
+              <span>60 fps</span>
+            </div>
+            <div class="hero-chip" aria-hidden="true">
+              <span class="chip-pin"></span>
+              <div class="chip-core">
+                <span class="chip-label">NPU</span>
+                <div class="chip-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <span class="chip-pin"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading"><span class="tok-c">//</span> choose your path</div>
+
+        <div class="module-grid">
+          <a class="module-card m4" href="#/mod4">
+            <div class="mc-top"><span class="mc-num">04</span><span class="mc-ext">.md</span></div>
+            <h3>Memory &amp; Storage</h3>
+            <p>RAM, ROM, and why memory — not math — often decides how fast AI feels.</p>
+            <div class="mc-tags"><span>memory wall</span><span>KV cache</span><span>bandwidth</span></div>
+            <div class="mc-foot"><span class="mc-status" data-status-for="m4">not started</span><span class="mc-arrow">→</span></div>
+          </a>
+
+          <a class="module-card m5" href="#/mod5">
+            <div class="mc-top"><span class="mc-num">05</span><span class="mc-ext">.md</span></div>
+            <h3>AI Hardware</h3>
+            <p>CPUs, GPUs, and NPUs: meet the chips behind AI and what each one is good at.</p>
+            <div class="mc-tags"><span>NPU</span><span>TPU</span><span>TOPS/W</span></div>
+            <div class="mc-foot"><span class="mc-status" data-status-for="m5">not started</span><span class="mc-arrow">→</span></div>
+          </a>
+
+          <a class="module-card m6" href="#/mod6">
+            <div class="mc-top"><span class="mc-num">06</span><span class="mc-ext">.md</span></div>
+            <h3>How AI Works</h3>
+            <p>Follow your words through a model — from tokens to attention to a real neural network you can train.</p>
+            <div class="mc-tags"><span>tokens</span><span>attention</span><span>training</span></div>
+            <div class="mc-foot"><span class="mc-status" data-status-for="m6">not started</span><span class="mc-arrow">→</span></div>
+          </a>
+        </div>
+
+        <div class="home-bottom">
+          <div class="panel readme-card">
+            <div class="panel-bar"><span class="ext md">md</span> README.md <span class="panel-bar-right">read me first</span></div>
+            <div class="readme-body">
+              <p class="readme-title"># Welcome to the machine.</p>
+              <p>This lab covers <strong>Modules 04–06</strong>: memory, hardware, and how modern AI works. Every idea comes with something to click, drag, race, or break.</p>
+              <ul class="code-list">
+                <li><span class="tok-k">const</span> progress = <span class="tok-s">"saved locally"</span>;</li>
+                <li><span class="tok-k">const</span> prerequisite = <span class="tok-s">"curiosity"</span>;</li>
+                <li><span class="tok-k">const</span> finalBoss = <span class="tok-s">"final_exam.exe"</span>;</li>
+              </ul>
+              <p class="readme-note"><span class="tok-c">//</span> Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for the command palette.</p>
+            </div>
+          </div>
+
+          <div class="panel exam-card" data-exam-card>
+            <div class="panel-bar"><span class="ext exe">exe</span> final_exam.exe <span class="panel-bar-right" data-exam-label>locked</span></div>
+            <div class="exam-body">
+              <div class="exam-lock" data-exam-lock aria-hidden="true">🔒</div>
+              <h3>Ready to prove the stack?</h3>
+              <p>Finish the three short checkpoints to unlock the 8-question final. Get 6 or more right to earn your certificate.</p>
+              <div class="exam-reqs">
+                <span data-exam-req="m4">04 memory</span>
+                <span data-exam-req="m5">05 hardware</span>
+                <span data-exam-req="m6">06 how it works</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="#/exam" data-exam-cta>open final_exam.exe <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-mod4" data-view="mod4">
+        <header class="module-head m4">
+          <div class="crumbs">~/modules/<span>mod4_memory.md</span></div>
+          <div class="module-kicker">MODULE 04 <span>/</span> THE MEMORY LAYER</div>
+          <h1>Memory &amp; Storage <span class="grad-text">in AI</span></h1>
+          <p class="module-lede">AI is not just about doing math — it is also about moving data quickly. In this module you will see why memory, not raw speed, often decides how fast a model responds.</p>
+          <div class="meta-row">
+            <span class="pill">~18 min</span><span class="pill">4 labs</span><span class="pill">checkpoint quiz</span><span class="pill pill-accent">module 04</span>
+          </div>
+          <div class="objectives">
+            <div class="obj-title"><span class="tok-c">//</span> after this module you can</div>
+            <ul>
+              <li>Tell the difference between RAM (forgets when power is off) and ROM (remembers).</li>
+              <li>Estimate how fast a model can write using its memory bandwidth.</li>
+              <li>Read the memory ladder, from tiny and instant to huge and slow.</li>
+              <li>Work out whether a model and its conversation fit inside a given amount of VRAM.</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="module-body">
+          <div class="callout tip">
+            <span class="callout-label">// IN PLAIN ENGLISH</span>
+            <p>Think of memory like a desk, a filing cabinet, and a sticky note on the machine. RAM is the desk where the work happens right now. The SSD is the filing cabinet that keeps files when the power is off. ROM is the sticky note that tells the machine how to start. AI feels fast only when the right data is on the desk at the right time.</p>
+          </div>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>4.1 RAM vs ROM</h2><span class="tag">concept</span></div>
+            <p><strong>RAM</strong> is like a desk where you spread out your work: it is fast, you can change it, and it gets cleared the moment the power goes off. <strong>ROM</strong> is more like instructions glued inside the device: it is small, you cannot easily change it, and it remembers how to start up even after the power is gone.</p>
+            <p>An AI model usually sits on an SSD as a file. When you use it, a copy is loaded into RAM or VRAM, and the chip reads from that copy while it works. If the power drops, the saved file is still there — but whatever the model was working on is lost.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot cyan"></span><span>lab_01 · power_cycle.sh</span><span class="lab-status">interactive</span></div>
+              <div class="lab-body">
+                <div class="power-head">
+                  <div class="power-control">
+                    <span class="control-label">SYSTEM POWER</span>
+                    <button class="switch" id="powerSwitch" type="button" role="switch" aria-checked="true" aria-label="Toggle system power"><span></span></button>
+                  </div>
+                  <span class="power-status" id="powerStatus">ONLINE</span>
+                </div>
+
+                <div class="mem-grid">
+                  <div class="mem-card ram" id="ramCard">
+                    <div class="mem-head"><span class="mem-name">RAM</span><span class="mem-tag">volatile · loses data</span></div>
+                    <ul class="mem-list">
+                      <li>model weights (loaded)</li>
+                      <li>activations</li>
+                      <li>KV cache</li>
+                    </ul>
+                    <div class="mem-state" id="ramState">⚡ powered · contents present</div>
+                  </div>
+                  <div class="mem-card rom">
+                    <div class="mem-head"><span class="mem-name">ROM</span><span class="mem-tag">non-volatile · keeps data</span></div>
+                    <ul class="mem-list">
+                      <li>boot firmware</li>
+                      <li>microcode</li>
+                      <li>device identity</li>
+                    </ul>
+                    <div class="mem-state">✓ retained · survives power loss</div>
+                  </div>
+                </div>
+                <p class="lab-note" id="powerNote">Power is on. RAM holds the live working set; ROM waits quietly in the background.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">// REALITY CHECK</span>
+              <p>Modern phones and laptops rarely use a classic chip called ROM for AI. Their startup code usually lives in flash memory instead. What matters is the idea: some memory keeps its contents without power (startup code and saved files), and some does not (the working memory). AI model files are stored on the SSD or flash memory.</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>4.2 Memory bandwidth</h2><span class="tag">the speed limit</span></div>
+            <p>Bandwidth is how many bytes of data memory can hand to the chip every second — like how wide a pipe is. When a large language model writes one token, it often has to read all of its weights from memory first. The math is fast; keeping the chip fed is the hard part.</p>
+
+            <div class="formula-card">
+              <span class="formula-label">// decode speed ceiling</span>
+              <div class="formula">tokens/s &nbsp;≈&nbsp; bandwidth &nbsp;÷&nbsp; (parameters × bytes per parameter)</div>
+              <p>Here, <strong>parameters</strong> are the model's learned numbers, and <strong>bytes per parameter</strong> is how much space each number takes. This is why a powerful chip can still feel slow: it is stuck waiting for data. That gap is called the <strong>memory wall</strong>.</p>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot cyan"></span><span>lab_02 · bandwidth_sim</span><span class="lab-status">interactive</span></div>
+              <div class="lab-body">
+                <div class="control-grid three">
+                  <label class="field">
+                    <span>memory bandwidth <output id="bwOut">800 GB/s</output></span>
+                    <input type="range" id="bwRange" min="50" max="3000" step="50" value="800">
+                  </label>
+                  <label class="field">
+                    <span>model size <output id="sizeOut">7B</output></span>
+                    <input type="range" id="sizeRange" min="0" max="5" step="1" value="2">
+                  </label>
+                  <label class="field">
+                    <span>number size</span>
+                    <select id="precSelect">
+                      <option value="1">INT8 · 1 byte</option>
+                      <option value="2" selected>FP16 · 2 bytes</option>
+                      <option value="4">FP32 · 4 bytes</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="bw-readout">
+                  <div class="readout-card">
+                    <span class="readout-label">data read per token</span>
+                    <strong id="bytesOut">14 GB</strong>
+                    <small>just to read the weights</small>
+                  </div>
+                  <div class="readout-card hot">
+                    <span class="readout-label">fastest possible</span>
+                    <strong><span id="tpsOut">57</span><small> tok/s</small></strong>
+                    <small id="tpsNote">best case · no extra work</small>
+                  </div>
+                  <div class="readout-card">
+                    <span class="readout-label">vs. human reading</span>
+                    <strong id="ratioOut">11×</strong>
+                    <small>≈ 5 tokens per second</small>
+                  </div>
+                </div>
+
+                <div class="pipe" id="bwPipe" aria-hidden="true">
+                  <span class="pipe-label">VRAM / RAM</span>
+                  <div class="pipe-line"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="pipe-label">compute</span>
+                </div>
+
+                <p class="lab-note" id="bwNote">At 800 GB/s, a 7B FP16 model needs 14 GB per token. The ceiling is about 57 tokens per second.</p>
+              </div>
+            </div>
+
+            <div class="callout tip">
+              <span class="callout-label">// TRY THIS</span>
+              <p>Drag the number-size setting from FP32 to INT8. The model now needs 4× fewer bytes, so the speed ceiling jumps about 4×. Making the numbers smaller (called quantization) is a memory trick as much as a math trick.</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>4.3 The memory hierarchy</h2><span class="tag">speed ladder</span></div>
+            <p>Every piece of data an AI needs sits somewhere on a ladder. At the top, memory is tiny but instant. At the bottom, it is huge but slow. The chip can only work as fast as the step it is waiting on.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot cyan"></span><span>lab_03 · memory_map</span><span class="lab-status">click a tier</span></div>
+              <div class="lab-body">
+                <div class="hier" id="tierList" role="list"></div>
+                <div class="tier-detail" id="tierDetail" aria-live="polite"></div>
+                <p class="lab-note">Latency values are approximate and vary by chip. The pattern is universal: capacity grows, speed drops.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">// IN PRACTICE</span>
+              <p>On a graphics card, the model's weights and its conversation memory (the KV cache) live in fast VRAM. Normal RAM is used as backup space, and the SSD stores the files. When someone says "the model doesn't fit", they usually mean it does not fit in the fast memory.</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>4.4 How AI spends its memory</h2><span class="tag">budget lab</span></div>
+            <p>When a model is running, its memory is split into three main buckets: <strong>weights</strong> (what it learned during training), <strong>KV cache</strong> (its notes on the current conversation), and <strong>activations</strong> (temporary numbers created while it thinks). A long conversation is expensive because the KV cache grows with every new token.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot cyan"></span><span>lab_04 · vram_budget</span><span class="lab-status">interactive</span></div>
+              <div class="lab-body">
+                <div class="control-grid four">
+                  <label class="field"><span>model</span>
+                    <select id="modelSel">
+                      <option value="1">1B</option><option value="3">3B</option><option value="7" selected>7B</option><option value="13">13B</option><option value="34">34B</option><option value="70">70B</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>context</span>
+                    <select id="ctxSel">
+                      <option value="1024">1k</option><option value="4096">4k</option><option value="8192" selected>8k</option><option value="16384">16k</option><option value="32768">32k</option><option value="131072">128k</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>available VRAM</span>
+                    <select id="vramSel">
+                      <option value="8">8 GB</option><option value="16">16 GB</option><option value="24" selected>24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>number format</span>
+                    <select id="budgetPrec"><option value="2" selected>FP16 · 2 B</option><option value="1">INT8 · 1 B</option></select>
+                  </label>
+                </div>
+
+                <div class="budget-visual">
+                  <div class="budget-cap"><span id="budgetCapLabel">capacity 24 GB</span><i></i></div>
+                  <div class="budget-bar" id="budgetBar">
+                    <div class="bseg weights" id="segWeights"><span>weights</span></div>
+                    <div class="bseg kv" id="segKv"><span>KV cache</span></div>
+                    <div class="bseg act" id="segAct"><span>activations</span></div>
+                    <div class="bseg free" id="segFree"><span>free</span></div>
+                  </div>
+                  <div class="budget-legend">
+                    <span><i class="sw weights"></i>weights</span><span><i class="sw kv"></i>KV cache</span><span><i class="sw act"></i>activations</span><span><i class="sw free"></i>free</span>
+                  </div>
+                </div>
+
+                <div class="budget-readout">
+                  <div><span>weights</span><strong id="readWeights">14.0 GB</strong></div>
+                  <div><span>KV cache</span><strong id="readKv">4.0 GB</strong></div>
+                  <div><span>activations</span><strong id="readAct">0.8 GB</strong></div>
+                  <div><span>total / capacity</span><strong id="readTotal">18.8 / 24 GB</strong></div>
+                </div>
+                <div class="budget-status" id="budgetStatus">✓ fits in VRAM</div>
+                <p class="lab-note" id="budgetNote">This setup leaves about 5.2 GB of spare room.</p>
+              </div>
+            </div>
+
+            <div class="callout warn">
+              <span class="callout-label">// GOTCHA</span>
+              <p>Doubling the context can use more memory than moving to a bigger model. A 7B model with a 32k-token conversation needs several gigabytes just to remember the chat. That is why engineers shrink numbers, share cache entries, and move old cache data out of VRAM.</p>
+            </div>
+          </section>
+
+          <div class="takeaways">
+            <div class="takeaways-title"><span class="tok-c">/*</span> KEY TAKEAWAYS <span class="tok-c">*/</span></div>
+            <ul>
+              <li><strong>Memory is not storage.</strong> RAM is the short-term workspace, ROM/firmware is the startup code, and the SSD keeps files when the power is off.</li>
+              <li><strong>Bandwidth sets the speed limit.</strong> Writing one token at a time is often limited by reading the weights, not by raw math.</li>
+              <li><strong>Long chats cost memory.</strong> The KV cache grows with every token, so very long conversations can run out of VRAM.</li>
+              <li><strong>Fast memory is small.</strong> Registers and caches are instant but tiny; VRAM and RAM are bigger but slower; SSDs are huge but far away.</li>
+            </ul>
+          </div>
+
+          <section class="quiz-section">
+            <div class="section-heading"><span class="tok-c">//</span> checkpoint_04</div>
+            <div data-quiz-mount="m4"></div>
+          </section>
+
+          <nav class="next-nav" aria-label="Module navigation">
+            <a class="next-card" href="#/mod5"><span class="next-label">next module →</span><strong>05 · AI Hardware</strong><span>Meet the chips built for matrix math.</span></a>
+            <a class="next-card alt" href="#/home"><span class="next-label">← home</span><strong>Return to syllabus</strong><span>Pick another path.</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="view" id="view-mod5" data-view="mod5">
+        <header class="module-head m5">
+          <div class="crumbs">~/modules/<span>mod5_hardware.md</span></div>
+          <div class="module-kicker">MODULE 05 <span>/</span> THE SILICON LAYER</div>
+          <h1>AI Hardware <span class="grad-text">— The Future of Computing</span></h1>
+          <p class="module-lede">A CPU is like a smart manager. A GPU is like a huge team doing the same task at once. An NPU is like a machine built for one job. In this module you will learn what each chip does best — and why AI hardware is about moving data, not magic.</p>
+          <div class="meta-row">
+            <span class="pill">~16 min</span><span class="pill">1 simulator</span><span class="pill">checkpoint quiz</span><span class="pill pill-accent">module 05</span>
+          </div>
+          <div class="objectives">
+            <div class="obj-title"><span class="tok-c">//</span> after this module you can</div>
+            <ul>
+              <li>Explain what an NPU is and why it uses so little power.</li>
+              <li>Tell the difference between a GPU, TPU, NPU, FPGA, and ASIC.</li>
+              <li>Match a job to the chip that handles it best.</li>
+              <li>Read chip specs like TOPS and TOPS/W without getting fooled.</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="module-body">
+          <div class="callout tip">
+            <span class="callout-label">// IN PLAIN ENGLISH</span>
+            <p>Imagine a kitchen. A CPU is one very skilled chef who can cook anything. A GPU is a huge team of cooks all chopping vegetables at the same time. An NPU is a machine built to make one dish extremely fast. Each one is useful — just for different jobs.</p>
+          </div>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>5.1 What is an NPU?</h2><span class="tag">neural processing unit</span></div>
+            <p>An <strong>NPU</strong> (neural processing unit) is a chip built for one main job: the huge amount of repeated matrix math that neural networks do. A normal CPU spends a lot of its circuitry deciding what to do next. An NPU spends that space on simple math units that multiply and add numbers all day.</p>
+
+            <div class="definition-grid">
+              <div class="def-card">
+                <span class="def-label">WHAT IT DOES</span>
+                <p>The repeated math inside AI: matrix multiplication, image filters, and the step-by-step calculations that turn inputs into answers.</p>
+              </div>
+              <div class="def-card">
+                <span class="def-label">WHY IT'S EFFICIENT</span>
+                <p>It does one type of work, uses short direct paths for data, keeps data close by, and works with smaller numbers.</p>
+              </div>
+              <div class="def-card">
+                <span class="def-label">WHERE IT LIVES</span>
+                <p>Phones, laptops, tablets, cameras, cars, and drones — places where a giant data-center GPU would not fit or would use too much power.</p>
+              </div>
+              <div class="def-card">
+                <span class="def-label">WHAT IT ISN'T</span>
+                <p>A replacement for the CPU. It is a helper chip: the CPU still runs the operating system, decides what to do, and handles anything unusual.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">// NUANCE</span>
+              <p>"NPU" is a broad label used in marketing. Apple calls its version the Neural Engine, Qualcomm calls theirs Hexagon, and Intel and AMD now put NPUs inside PC chips. NVIDIA GPUs have tensor cores that do similar work. The line between a GPU and an NPU is blurry — the real difference is flexible versus efficient.</p>
+            </div>
+
+            <div class="spec-strip">
+              <div><span class="spec-k">unit</span><strong>MAC</strong><small>multiply, then add</small></div>
+              <div><span class="spec-k">shape</span><strong>math grid</strong><small>data flows through it (systolic array)</small></div>
+              <div><span class="spec-k">number size</span><strong>INT8 / FP16</strong><small>smaller numbers, more speed</small></div>
+              <div><span class="spec-k">metric</span><strong>TOPS/W</strong><small>speed per unit of power</small></div>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>5.2 The accelerator family</h2><span class="tag">field guide</span></div>
+            <p>An <strong>AI accelerator</strong> is any chip made to run AI faster. The family is broad: some are general parallel machines, some are built for one task, and some can be rewired after they are made.</p>
+
+            <div class="accel-grid">
+              <article class="accel-card">
+                <div class="accel-head"><span class="accel-name">GPU</span><span class="accel-type">many at once</span></div>
+                <p>Thousands of small cores all doing the same operation on lots of data at the same time. Flexible and powerful — the workhorse of AI training.</p>
+                <div class="accel-foot"><span>best for: training · graphics · dense math</span><span class="accel-ex">NVIDIA · AMD · Intel</span></div>
+              </article>
+              <article class="accel-card">
+                <div class="accel-head"><span class="accel-name">TPU</span><span class="accel-type">tensor math chip</span></div>
+                <p>Google's custom chip, built around grids that pass data along while doing tensor math. It works best with Google's own software tools.</p>
+                <div class="accel-foot"><span>best for: large-scale training · running AI</span><span class="accel-ex">Google Cloud</span></div>
+              </article>
+              <article class="accel-card featured">
+                <div class="accel-head"><span class="accel-name">NPU</span><span class="accel-type">on-device AI</span></div>
+                <p>A small neural engine for running AI on the device itself. It sips power and is now common in phones and laptops.</p>
+                <div class="accel-foot"><span>best for: on-device AI · battery-friendly</span><span class="accel-ex">Apple · Qualcomm · Intel</span></div>
+              </article>
+              <article class="accel-card">
+                <div class="accel-head"><span class="accel-name">FPGA</span><span class="accel-type">rewireable chip</span></div>
+                <p>A chip whose internal wiring can be changed after it is made. Great for testing new ideas, but harder to program than a GPU.</p>
+                <div class="accel-foot"><span>best for: custom low-delay tasks</span><span class="accel-ex">Xilinx · Altera</span></div>
+              </article>
+              <article class="accel-card">
+                <div class="accel-head"><span class="accel-name">ASIC</span><span class="accel-type">one-job chip</span></div>
+                <p>A chip built for exactly one task. It is very efficient in large numbers, but costly to design and cannot be reused for something else.</p>
+                <div class="accel-foot"><span>best for: high-volume AI chips</span><span class="accel-ex">TPU · AI chips</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>5.3 CPU vs GPU vs NPU</h2><span class="tag">benchmark lab</span></div>
+            <p>There is no single best chip — only the best chip for a particular job. Pick a task, run the race, and watch the ranking change.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot green"></span><span>lab_05 · chip_race</span><span class="lab-status">interactive</span></div>
+              <div class="lab-body">
+                <div class="workload-picker" id="racePicker" role="group" aria-label="Choose a workload">
+                  <button type="button" class="workload-btn active" data-work="branch"><span>01</span> if_else_code</button>
+                  <button type="button" class="workload-btn" data-work="pixels"><span>02</span> image_filters</button>
+                  <button type="button" class="workload-btn" data-work="matrix"><span>03</span> run_ai_model</button>
+                </div>
+
+                <div class="race-track" id="raceTrack">
+                  <div class="racer" data-chip="cpu">
+                    <div class="racer-label"><span class="chip-badge cpu">CPU</span><small>few, fast, flexible</small></div>
+                    <div class="race-lane"><div class="race-fill cpu"></div><span class="race-score">—</span></div>
+                  </div>
+                  <div class="racer" data-chip="gpu">
+                    <div class="racer-label"><span class="chip-badge gpu">GPU</span><small>many parallel lanes</small></div>
+                    <div class="race-lane"><div class="race-fill gpu"></div><span class="race-score">—</span></div>
+                  </div>
+                  <div class="racer" data-chip="npu">
+                    <div class="racer-label"><span class="chip-badge npu">NPU</span><small>matrix engine</small></div>
+                    <div class="race-lane"><div class="race-fill npu"></div><span class="race-score">—</span></div>
+                  </div>
+                </div>
+
+                <div class="lab-actions">
+                  <button class="btn btn-primary" type="button" id="runRace">$ ./benchmark --run</button>
+                  <span class="lab-hint">relative speed · made-up scores</span>
+                </div>
+
+                <div class="race-result" id="raceResult" aria-live="polite">
+                  <span class="result-placeholder"><span class="tok-c">//</span> pick a job, then run the race.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="compare-table">
+                <caption class="sr-only">Comparison of CPU, GPU, and NPU</caption>
+                <thead><tr><th scope="col">spec</th><th scope="col" class="cpu-col">CPU</th><th scope="col" class="gpu-col">GPU</th><th scope="col" class="npu-col">NPU</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">design goal</th><td>handle any code quickly</td><td>do many things at once</td><td>run AI math efficiently</td></tr>
+                  <tr><th scope="row">cores</th><td>a few powerful cores</td><td>thousands of small lanes</td><td>grids of math units</td></tr>
+                  <tr><th scope="row">best at</th><td>decisions, control, running the OS</td><td>graphics and repeated math</td><td>AI that runs on battery</td></tr>
+                  <tr><th scope="row">weak at</th><td>doing tons of math at once</td><td>using little power</td><td>flexible general-purpose work</td></tr>
+                  <tr><th scope="row">AI role</th><td>runs the system and prepares data</td><td>trains models and runs flexible AI</td><td>runs AI on your device</td></tr>
+                  <tr><th scope="row">power draw</th><td>low to medium</td><td>high</td><td>very low</td></tr>
+                  <tr><th scope="row">example</th><td>Intel Core · Apple M-series CPU</td><td>NVIDIA H100 · RTX</td><td>Apple Neural Engine · Hexagon</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="analogy-grid">
+              <div class="analogy"><span class="analogy-glyph">CPU</span><h4>The senior engineer</h4><p>A few fast experts who are great at making decisions. Give them a tricky, twisty task and they shine.</p></div>
+              <div class="analogy"><span class="analogy-glyph">GPU</span><h4>The render farm</h4><p>Thousands of workers doing the same simple task at the same time. Perfect when the work can be split up.</p></div>
+              <div class="analogy"><span class="analogy-glyph">NPU</span><h4>The assembly line</h4><p>Built to make one product extremely efficiently. Not so useful when the product changes.</p></div>
+            </div>
+
+            <div class="callout warn">
+              <span class="callout-label">// DON'T OVERSIMPLIFY</span>
+              <p>Modern chips blur these categories. CPUs have vector units, GPUs have tensor cores, and NPUs can run some general code too. Most devices use a mix of all three. So the useful question is not "which chip is fastest?" but "what is slowing this job down?"</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>5.4 Reading the spec sheet</h2><span class="tag">metrics</span></div>
+            <p>Chip ads love big numbers. These four terms help you read them carefully:</p>
+            <div class="metric-grid">
+              <div class="metric-card"><span class="metric-k">TOPS</span><strong>trillions of ops/s</strong><p>Trillions of simple operations per second. Useful when comparing similar chips, but misleading if they use different number formats.</p></div>
+              <div class="metric-card"><span class="metric-k">FLOPS</span><strong>floating-point ops/s</strong><p>Floating-point operations per second. Training usually uses these more precise numbers; everyday AI often uses smaller, rounded numbers.</p></div>
+              <div class="metric-card"><span class="metric-k">TOPS/W</span><strong>efficiency</strong><p>Speed per watt of power. This is the number that matters on a phone, laptop, or car.</p></div>
+              <div class="metric-card"><span class="metric-k">BW</span><strong>bytes/s</strong><p>Memory bandwidth. Often the real speed limit when a model writes text — see Module 04.</p></div>
+            </div>
+            <div class="callout tip">
+              <span class="callout-label">// RULE OF THUMB</span>
+              <p>In real AI work, memory bandwidth and good software often matter more than the biggest TOPS number. A chip that cannot get data fast enough — or has poor software support — can lose to a slower chip that is easier to use.</p>
+            </div>
+          </section>
+
+          <div class="takeaways">
+            <div class="takeaways-title"><span class="tok-c">/*</span> KEY TAKEAWAYS <span class="tok-c">*/</span></div>
+            <ul>
+              <li><strong>An NPU is a specialist.</strong> It gives up flexibility to do matrix math efficiently with smaller numbers.</li>
+              <li><strong>CPU wins at decisions, GPU at doing many things at once, and NPU at saving power.</strong> Which one wins depends on the job.</li>
+              <li><strong>Accelerators are a family.</strong> GPU, TPU, NPU, FPGA, and ASIC range from very flexible to built for one exact job.</li>
+              <li><strong>A spec sheet needs context.</strong> TOPS without number format, bandwidth, and software support is just a big number.</li>
+            </ul>
+          </div>
+
+          <section class="quiz-section">
+            <div class="section-heading"><span class="tok-c">//</span> checkpoint_05</div>
+            <div data-quiz-mount="m5"></div>
+          </section>
+
+          <nav class="next-nav" aria-label="Module navigation">
+            <a class="next-card" href="#/mod6"><span class="next-label">next module →</span><strong>06 · How AI Works</strong><span>Follow a prompt through the machine.</span></a>
+            <a class="next-card alt" href="#/mod4"><span class="next-label">← previous</span><strong>04 · Memory &amp; Storage</strong><span>Revisit the memory wall.</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="view" id="view-mod6" data-view="mod6">
+        <header class="module-head m6">
+          <div class="crumbs">~/modules/<span>mod6_howitworks.md</span></div>
+          <div class="module-kicker">MODULE 06 <span>/</span> THE ALGORITHM LAYER</div>
+          <h1>How AI <span class="grad-text">Actually Works</span></h1>
+          <p class="module-lede">From a sentence to a prediction: follow each step, train a tiny neural network yourself, and see how every step connects to the hardware underneath.</p>
+          <div class="meta-row">
+            <span class="pill">~20 min</span><span class="pill">3 labs</span><span class="pill">checkpoint quiz</span><span class="pill pill-accent">module 06</span>
+          </div>
+          <div class="objectives">
+            <div class="obj-title"><span class="tok-c">//</span> after this module you can</div>
+            <ul>
+              <li>Follow how text becomes numbers, then a prediction.</li>
+              <li>Explain weights, biases, and what a "forward pass" means.</li>
+              <li>Describe what actually changes when a model trains.</li>
+              <li>Match each AI step to the hardware that runs it best.</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="module-body">
+          <div class="callout tip">
+            <span class="callout-label">// IN PLAIN ENGLISH</span>
+            <p>AI does not read words the way you do. It turns words into numbers, does a huge amount of multiplication, and then picks the most likely next piece of text. Then it repeats that process, one token at a time, until the answer is done.</p>
+          </div>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>6.1 From prompt to prediction</h2><span class="tag">pipeline lab</span></div>
+            <p>A language model never actually sees the word "cat". It sees a number, turns that number into a list of numbers (a vector), passes it through layers of attention and matrix math, and then scores every possible next token. Let's walk through each step.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot purple"></span><span>lab_06 · model_trace</span><span class="lab-status">interactive</span></div>
+              <div class="lab-body">
+                <div class="prompt-row">
+                  <label class="prompt-label" for="promptInput">prompt</label>
+                  <input id="promptInput" type="text" maxlength="80" value="the cat sat on the" spellcheck="false" autocomplete="off">
+                  <button class="btn btn-primary" type="button" id="runPipeline">run the model</button>
+                </div>
+                <div class="prompt-examples">
+                  <span class="tok-c">// try:</span>
+                  <button type="button" data-prompt="the cat sat on the">cat on a…</button>
+                  <button type="button" data-prompt="let me write some code">code…</button>
+                  <button type="button" data-prompt="artificial intelligence will">AI will…</button>
+                </div>
+
+                <div class="pipeline-stepper" id="pipelineStepper" role="tablist" aria-label="Model stages">
+                  <button type="button" role="tab" class="stage-btn active" data-stage="0" aria-selected="true"><span>01</span> tokenize</button>
+                  <button type="button" role="tab" class="stage-btn" data-stage="1" aria-selected="false"><span>02</span> embed</button>
+                  <button type="button" role="tab" class="stage-btn" data-stage="2" aria-selected="false"><span>03</span> attention</button>
+                  <button type="button" role="tab" class="stage-btn" data-stage="3" aria-selected="false"><span>04</span> layers</button>
+                  <button type="button" role="tab" class="stage-btn" data-stage="4" aria-selected="false"><span>05</span> output</button>
+                </div>
+
+                <div class="stage-panel" id="stagePanel" aria-live="polite"></div>
+
+                <div class="stage-nav">
+                  <button class="btn btn-ghost btn-sm" type="button" id="stagePrev">← prev</button>
+                  <span class="stage-count" id="stageLabel">stage 1 / 5</span>
+                  <button class="btn btn-ghost btn-sm" type="button" id="stageNext">next →</button>
+                </div>
+                <p class="lab-note"><span class="tok-c">//</span> This is a simplified, hand-built simulation — not a real transformer. The shapes and ideas match the real thing; the numbers are illustrative.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">// THE SHAPES</span>
+              <p>A real model might use 4,096-number vectors, 32 attention heads, and 32 or more layers. The order is still the same: <code>token IDs → vectors → attention → feed-forward → scores → probabilities</code>. Bigger models change the size, not the basic story.</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>6.2 Neural networks, from the inside</h2><span class="tag">build + train</span></div>
+            <p>A neural network is a stack of very simple steps. Each neuron takes some inputs, multiplies each one by a <strong>weight</strong>, adds a <strong>bias</strong>, and runs the result through an <strong>activation function</strong> (a small rule that decides how strongly it fires). Stack enough of these and the network can learn surprisingly complex patterns.</p>
+
+            <div class="math-card">
+              <div><span class="tok-c">// one neuron</span><code>z = w₁x₁ + w₂x₂ + b</code><code>a = tanh(z)</code></div>
+              <div><span class="tok-c">// training</span><code>loss = a score for how wrong the guess is</code><code>weights ← weights − learning_rate × gradient</code></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot purple"></span><span>lab_07 · tiny_net</span><span class="lab-status">train it live</span></div>
+              <div class="lab-body">
+                <div class="net-grid">
+                  <div class="net-view">
+                    <svg id="netSvg" viewBox="0 0 560 330" role="img" aria-label="A small neural network with two inputs, four hidden neurons, and one output"></svg>
+                  </div>
+                  <div class="net-panel">
+                    <div class="net-controls">
+                      <label class="field range-field"><span>x₁ <output id="nx1Out">0.62</output></span><input type="range" id="nx1" min="0" max="1" step="0.01" value="0.62"></label>
+                      <label class="field range-field"><span>x₂ <output id="nx2Out">0.70</output></span><input type="range" id="nx2" min="0" max="1" step="0.01" value="0.70"></label>
+                    </div>
+                    <div class="prob-card">
+                      <span class="readout-label">chance of class B</span>
+                      <strong id="netProb">0.50</strong>
+                      <span class="prob-class" id="netClass">uncertain</span>
+                    </div>
+                    <div class="net-actions">
+                      <button class="btn btn-primary btn-sm" type="button" id="trainNet">train the network</button>
+                      <button class="btn btn-ghost btn-sm" type="button" id="resetNet">reset</button>
+                    </div>
+                    <div class="net-meta"><span id="netEpoch">epoch 0</span><span id="netAcc">accuracy —</span></div>
+                    <div class="class-legend"><span><i class="sw a"></i>class A</span><span><i class="sw b"></i>class B</span></div>
+                  </div>
+                </div>
+
+                <div class="boundary-wrap">
+                  <canvas id="boundary" width="640" height="420" aria-label="Decision boundary of the neural network"></canvas>
+                  <div class="boundary-caption"><span class="tok-c">//</span> decision map · brighter = more sure</div>
+                </div>
+
+                <p class="lab-note" id="netNote">The weights start out random, so the boundary is a mess. Click <strong>train</strong> and watch the network adjust itself around the two groups of points.</p>
+              </div>
+            </div>
+
+            <div class="callout tip">
+              <span class="callout-label">// WHAT CHANGED?</span>
+              <p>Training does not rewrite the code or the data. It nudges millions or billions of weights a tiny step at a time so the loss goes down. After that, using the model (inference) is just one forward pass through those fixed weights.</p>
+            </div>
+          </section>
+
+          <section class="lesson">
+            <div class="lesson-title"><span class="tok-c">##</span><h2>6.3 Algorithms meet silicon</h2><span class="tag">match lab</span></div>
+            <p>Different AI steps stress different parts of a chip. Match each job to the hardware feature that handles it best.</p>
+
+            <div class="lab-card">
+              <div class="lab-bar"><span class="lab-dot purple"></span><span>lab_08 · hardware_match</span><span class="lab-status">click to pair</span></div>
+              <div class="lab-body">
+                <div class="match-instructions"><span class="tok-c">//</span> pick a job on the left, then its hardware match on the right.</div>
+                <div class="match-grid">
+                  <div class="match-col" id="matchLeft" aria-label="Algorithms"></div>
+                  <div class="match-col" id="matchRight" aria-label="Hardware features"></div>
+                </div>
+                <div class="match-footer">
+                  <span class="match-status" id="matchStatus" aria-live="polite">0 / 6 matched · 0 misses</span>
+                  <button class="btn btn-ghost btn-sm" type="button" id="matchReset">shuffle + reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mapping-grid">
+              <div class="mapping"><span>matrix multiply</span><strong>tensor cores / math arrays</strong></div>
+              <div class="mapping"><span>long conversations</span><strong>fast memory + KV cache</strong></div>
+              <div class="mapping"><span>image filters</span><strong>many GPU lanes at once</strong></div>
+              <div class="mapping"><span>decisions with lots of ifs</span><strong>CPU cores</strong></div>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">// THE BIG PICTURE</span>
+              <p>Algorithms and hardware grow up together. Transformers became popular partly because their heavy matrix math fits GPUs and tensor chips so well. Change the algorithm, and the ideal chip changes too.</p>
+            </div>
+          </section>
+
+          <div class="takeaways">
+            <div class="takeaways-title"><span class="tok-c">/*</span> KEY TAKEAWAYS <span class="tok-c">*/</span></div>
+            <ul>
+              <li><strong>AI sees numbers, not words.</strong> Tokenization and embeddings turn language into lists of numbers the hardware can multiply.</li>
+              <li><strong>Attention decides what matters.</strong> Each token looks at the other tokens and decides how much to listen to each one. It is powerful, but it uses a lot of memory.</li>
+              <li><strong>Training changes the weights.</strong> A forward pass makes a guess; backpropagation nudges the weights so the next guess is a little better.</li>
+              <li><strong>The algorithm decides the bottleneck.</strong> Heavy math loves tensor cores, long chats need bandwidth, and decision-heavy code still belongs on the CPU.</li>
+            </ul>
+          </div>
+
+          <section class="quiz-section">
+            <div class="section-heading"><span class="tok-c">//</span> checkpoint_06</div>
+            <div data-quiz-mount="m6"></div>
+          </section>
+
+          <nav class="next-nav" aria-label="Module navigation">
+            <a class="next-card" href="#/exam"><span class="next-label">final boss →</span><strong>final_exam.exe</strong><span>Unlocked after all three checkpoints.</span></a>
+            <a class="next-card alt" href="#/mod5"><span class="next-label">← previous</span><strong>05 · AI Hardware</strong><span>Revisit the silicon layer.</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="view" id="view-exam" data-view="exam">
+        <header class="module-head exam">
+          <div class="crumbs">~/exams/<span>final_exam.exe</span></div>
+          <div class="module-kicker">FINAL BOSS <span>/</span> ALL MODULES</div>
+          <h1>Prove the <span class="grad-text">stack</span>.</h1>
+          <p class="module-lede">Eight questions about memory, hardware, and how AI works. Get 6 or more right to unlock your certificate. Take it as many times as you like.</p>
+          <div class="meta-row"><span class="pill">8 questions</span><span class="pill">mixed modules</span><span class="pill">certificate at 6/8</span></div>
+        </header>
+        <div class="module-body">
+          <div id="examMount"></div>
+        </div>
+      </section>
+
+      <!-- ==== ABOUT ==== -->
+      <section class="view" id="view-about" data-view="about">
+        <header class="module-head about">
+          <div class="crumbs">~/<span>README.md</span></div>
+          <div class="module-kicker">README <span>/</span> HOW THIS LAB WORKS</div>
+          <h1>The architecture <span class="grad-text">behind arch.ai</span></h1>
+          <p class="module-lede">A short, honest guide to what this site is, what it simulates, and how to use it.</p>
+        </header>
+
+        <div class="module-body about-body">
+          <div class="about-grid">
+            <article class="about-card">
+              <h2><span class="tok-c">##</span> What is this?</h2>
+              <p>An interactive companion for Modules 04–06 on AI memory, AI hardware, and how neural networks actually compute. It is written for high-school learners: every idea is explained in plain language, then shown with something you can click, drag, or train.</p>
+              <p>It is designed to be embedded into Google Sites, hosted on GitHub Pages or Netlify, or opened locally in a browser.</p>
+            </article>
+
+            <article class="about-card">
+              <h2><span class="tok-c">##</span> Reality check</h2>
+              <p>The labs are <strong>educational simulations</strong>, not production benchmarks. Token speeds, race scores, attention weights, and memory numbers are simplified to make the ideas easy to see. Real systems also involve batching, caching, and a lot of low-level tuning.</p>
+              <p>The neural network lab is a real tiny model trained in your browser with backpropagation — but it is deliberately small.</p>
+            </article>
+
+            <article class="about-card">
+              <h2><span class="tok-c">##</span> Access + privacy</h2>
+              <p>The access key is a <strong>client-side gate</strong>, not real encryption. Anyone who can view the source can bypass it. For genuinely private content, use your host's authentication. No analytics, trackers, or external requests are made beyond the Google Fonts stylesheet.</p>
+              <p>Progress is stored in your browser's local storage. The session relocks when the tab is closed.</p>
+            </article>
+
+            <article class="about-card">
+              <h2><span class="tok-c">##</span> Controls</h2>
+              <ul class="shortcut-list">
+                <li><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd><span>command palette</span></li>
+                <li><kbd>?</kbd><span>keyboard shortcuts</span></li>
+                <li><kbd>Esc</kbd><span>close overlays</span></li>
+                <li><kbd>Tab</kbd><span>move through controls</span></li>
+              </ul>
+            </article>
+
+            <article class="about-card wide">
+              <h2><span class="tok-c">##</span> Words to know</h2>
+              <dl class="glossary-grid">
+                <div class="glossary-item"><dt>RAM</dt><dd>Short-term workspace. It is fast, but it forgets everything when the power goes off.</dd></div>
+                <div class="glossary-item"><dt>ROM / firmware</dt><dd>Startup instructions that stay on the device even without power.</dd></div>
+                <div class="glossary-item"><dt>bandwidth</dt><dd>How much data memory can send to the chip every second. A wider pipe means more data.</dd></div>
+                <div class="glossary-item"><dt>VRAM</dt><dd>Fast memory on a graphics card. Models and conversations have to fit inside it.</dd></div>
+                <div class="glossary-item"><dt>weight</dt><dd>A number the model learns and adjusts during training.</dd></div>
+                <div class="glossary-item"><dt>parameters</dt><dd>All the weights and biases inside a model — the numbers it learns.</dd></div>
+                <div class="glossary-item"><dt>forward pass</dt><dd>One trip through the network, from the input to a guess.</dd></div>
+                <div class="glossary-item"><dt>token</dt><dd>A small chunk of text that the model turns into a number.</dd></div>
+                <div class="glossary-item"><dt>embedding</dt><dd>A list of numbers that represents a token’s meaning.</dd></div>
+                <div class="glossary-item"><dt>attention</dt><dd>The step where each token decides which other tokens matter most.</dd></div>
+                <div class="glossary-item"><dt>NPU</dt><dd>A chip built to run AI math quickly while using very little power.</dd></div>
+                <div class="glossary-item"><dt>KV cache</dt><dd>The model’s notes on the conversation so far, kept in memory.</dd></div>
+                <div class="glossary-item"><dt>inference</dt><dd>Using a trained model to get an answer.</dd></div>
+                <div class="glossary-item"><dt>training</dt><dd>Adjusting the model’s weights so its guesses get better.</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="about-note">
+            <span class="tok-c">/*</span> FURTHER READING <span class="tok-c">*/</span>
+            <div class="reading-grid">
+              <a href="https://cloud.google.com/tpu/docs/intro-to-tpu" target="_blank" rel="noopener noreferrer">Google Cloud · Intro to TPUs ↗</a>
+              <a href="https://developer.nvidia.com/blog/what-is-a-transformer-model/" target="_blank" rel="noopener noreferrer">NVIDIA · What is a transformer? ↗</a>
+              <a href="https://developer.apple.com/documentation/coreml" target="_blank" rel="noopener noreferrer">Apple · Core ML + Neural Engine ↗</a>
+              <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv · Attention Is All You Need ↗</a>
+            </div>
+          </div>
+
+          <div class="about-footer">
+            <span>Built with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, no tracking.</span>
+            <span>arch.ai · v1.0.4 · 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==== END VIEWS ==== -->
+
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <div class="status-left">
+      <span>⎇ main*</span><span class="status-sep">│</span><span>UTF-8</span><span class="status-sep">│</span><span>LF</span>
+    </div>
+    <div class="status-right">
+      <span>arch.ai v1.0.4</span><span class="status-sep">│</span><span id="clock">--:--</span><span class="status-sep">│</span><span class="status-ok"><i class="dot-live"></i> interactive</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==== OVERLAYS ==== -->
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="palette-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>command palette</span><button class="palette-close" id="paletteClose" type="button" aria-label="Close command palette">×</button></div>
+  <div class="palette-search"><span aria-hidden="true">&gt;</span><input id="paletteInput" type="text" placeholder="type a command or search…" autocomplete="off" spellcheck="false" aria-label="Command search"></div>
+  <div class="palette-list" id="paletteList" role="listbox" aria-label="Commands"></div>
+  <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+<dialog class="sheet-dialog" id="shortcutsDialog" aria-label="Keyboard shortcuts">
+  <div class="dialog-head"><span class="tok-c">//</span> keyboard_shortcuts<span class="dialog-head-spacer"></span><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+  <div class="shortcut-grid">
+    <div><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd><span>command palette</span></div>
+    <div><kbd>?</kbd><span>this dialog</span></div>
+    <div><kbd>Esc</kbd><span>close overlays</span></div>
+    <div><kbd>1</kbd> – <kbd>4</kbd><span>jump to modules</span></div>
+    <div><kbd>H</kbd><span>home</span></div>
+    <div><kbd>E</kbd><span>final exam</span></div>
+  </div>
+  <p class="dialog-note">Shortcuts pause while you are typing in a field.</p>
+</dialog>
+
+<dialog class="cert-dialog" id="certDialog" aria-label="Certificate of completion">
+  <div class="cert-sheet" id="certSheet">
+    <div class="cert-border">
+      <div class="cert-kicker">ARCH.AI <span>/</span> CERTIFICATE OF COMPLETION</div>
+      <h2>AI Architecture Fundamentals</h2>
+      <p class="cert-sub">This certifies that</p>
+      <div class="cert-name" id="certName">Your Name</div>
+      <p class="cert-copy">has completed Modules 04–06 — Memory &amp; Storage, AI Hardware, and How AI Actually Works — and passed the final examination.</p>
+      <div class="cert-score" id="certScore">Final exam: 6 / 8</div>
+      <div class="cert-meta">
+        <div><span>ISSUED</span><strong id="certDate">—</strong></div>
+        <div><span>CREDENTIAL ID</span><strong id="certId">ARCH-0000</strong></div>
+        <div><span>ISSUER</span><strong>arch.ai · interactive lab</strong></div>
+      </div>
+      <div class="cert-seal" aria-hidden="true"><span>ARCH</span><small>.AI</small></div>
+    </div>
+  </div>
+  <div class="cert-actions">
+    <label class="cert-name-field">name on certificate<input id="certNameInput" type="text" maxlength="40" placeholder="Type your name" autocomplete="name"></label>
+    <button class="btn btn-primary" type="button" id="printCert">print / save PDF</button>
+    <button class="btn btn-ghost" type="button" id="closeCert">close</button>
+  </div>
+</dialog>
+
+<dialog class="sheet-dialog confirm-dialog" id="resetDialog" aria-label="Reset progress">
+  <div class="dialog-head"><span class="tok-c">//</span> reset_progress.sh<span class="dialog-head-spacer"></span><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+  <p>This clears all saved scores, achievements, and the certificate name from this browser. The access key stays the same. This cannot be undone.</p>
+  <div class="confirm-actions">
+    <button class="btn btn-danger" type="button" id="confirmReset">rm -rf progress</button>
+    <button class="btn btn-ghost" type="button" id="cancelReset">cancel</button>
+  </div>
+</dialog>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<noscript><div class="noscript">This lab needs JavaScript to run its simulations. Please enable it and reload.</div></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
